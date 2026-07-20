@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premiação • Campeonato Rei Pelé Curitiba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html"><div class="brand-mark"></div><div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div></a>
+      <button class="nav-toggle">☰</button>
+      <nav class="nav-links">
+        <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+        <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+        <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+        <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a><span>›</span>Premiação</div>
+      <div class="eyebrow">Prêmios oficiais</div>
+      <h1>Premiação do campeonato</h1>
+      <p>Reconhecimento em dinheiro, troféus e medalhas para os melhores colocados. Valores e prêmios editáveis pelo painel administrativo.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="prize-grid" id="prizeGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="eyebrow">Total investido</div>
+      <h2 class="section-title">Distribuição da premiação</h2>
+      <div class="quick-grid" id="prizeTotals"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+        <div><h4>Navegação</h4><ul><li><a href="inscricoes.html">Inscrições</a></li></ul></div>
+        <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+      </div>
+      <div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/firebase-config.js"></script>
+  <script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    function renderPage() {
+      if (!DB.ready) return;
+      const cfg = DB.getConfig();
+      const p1 = cfg.prize1 || {}, p2 = cfg.prize2 || {}, p3 = cfg.prize3 || {};
+      const emojis = ['🥇','🥈','🥉'];
+      const classes = ['gold','silver','bronze'];
+      const prizes = [p1, p2, p3];
+      document.getElementById('prizeGrid').innerHTML = prizes.map((p, i) => `
+        <article class="prize ${classes[i]}">
+          <div class="place">${emojis[i]} ${escapeHTML(p.title || (i+1)+'º Lugar')}</div>
+          <div class="amount">${DB.formatMoney(p.amount)}</div>
+          <ul>${(p.extras||[]).map(e => `<li>${escapeHTML(e)}</li>`).join('')}</ul>
+        </article>
+      `).join('');
+
+      const total = (+p1.amount||0) + (+p2.amount||0) + (+p3.amount||0);
+      document.getElementById('prizeTotals').innerHTML = `
+        <div class="quick-card"><strong>${DB.formatMoney(total)}</strong><h3>Em dinheiro</h3><p>Total distribuído entre os premiados.</p></div>
+        <div class="quick-card"><strong>3</strong><h3>Troféus</h3><p>Para as três primeiras equipes.</p></div>
+        <div class="quick-card"><strong>+50</strong><h3>Medalhas</h3><p>Distribuídas entre os atletas premiados.</p></div>
+        <div class="quick-card"><strong>3</strong><h3>Categorias</h3><p>1º, 2º e 3º lugar.</p></div>
+      `;
+    }
+  </script>
+</body>
+</html>

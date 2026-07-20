@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipes • Campeonato Rei Pelé Curitiba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="index.html"><div class="brand-mark"></div><div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div></a>
+  <button class="nav-toggle">☰</button>
+  <nav class="nav-links">
+    <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+    <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+    <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+    <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+</div></header>
+<section class="page-header"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Início</a><span>›</span>Equipes</div>
+  <div class="eyebrow">Equipes participantes</div>
+  <h1>Equipes do campeonato</h1>
+  <p>Cada equipe tem brasão oficial, uniforme, responsável e elenco. Cadastre pelo painel administrativo.</p>
+</div></section>
+<section class="section" style="padding-top:20px;"><div class="container"><div class="team-grid" id="teamsContainer"></div></div></section>
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+  <div><h4>Navegação</h4><ul><li><a href="jogadores.html">Jogadores</a></li></ul></div>
+  <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+</div><div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div></div></footer>
+<script type="module" src="js/firebase-config.js"></script>
+<script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script><script src="js/main.js"></script><script src="js/admin.js"></script>
+<script>
+function renderPage() {
+  if (!DB.ready) return;
+  const teams = DB.getTeams();
+  const standings = DB.getStandings();
+  const c = document.getElementById('teamsContainer');
+  if (teams.length === 0) { c.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Nenhum time cadastrado.</p>'; return; }
+  c.innerHTML = teams.map(t => {
+    const st = standings.find(s => s.teamId === t.id) || { PTS:0, GP:0, SG:0 };
+    const players = DB.getPlayersByTeam(t.id);
+    return `<article class="team-card">${crestHTML(t)}
+      <h3>${escapeHTML(t.name)}</h3>
+      <p>Responsável: <strong style="color:var(--white)">${escapeHTML(t.responsible||'-')}</strong><br>
+      Uniforme: ${escapeHTML(t.kit1||'-')}<br>Reserva: ${escapeHTML(t.kit2||'-')}<br>Elenco: ${players.length} atleta${players.length !== 1 ? 's' : ''}</p>
+      <div class="mini-stats"><div><strong>${st.PTS}</strong><span>Pts</span></div><div><strong>${st.GP}</strong><span>GP</span></div><div><strong>${st.SG > 0 ? '+' + st.SG : st.SG}</strong><span>SG</span></div></div>
+    </article>`;
+  }).join('');
+}
+</script></body></html>

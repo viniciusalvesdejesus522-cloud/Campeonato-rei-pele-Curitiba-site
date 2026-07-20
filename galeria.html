@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeria • Campeonato Rei Pelé Curitiba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="index.html"><div class="brand-mark"></div><div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div></a>
+  <button class="nav-toggle">☰</button>
+  <nav class="nav-links">
+    <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+    <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+    <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+    <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+</div></header>
+<section class="page-header"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Início</a><span>›</span>Galeria</div>
+  <div class="eyebrow">Fotos e vídeos</div><h1>Galeria multimídia</h1>
+  <p>Todos os registros organizados por rodada. Adicione fotos ou vídeos por URL (YouTube inclusive) pelo painel.</p>
+</div></section>
+<section class="section" style="padding-top:20px;"><div class="container"><div class="media-grid" id="galleryContainer"></div></div></section>
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+  <div><h4>Navegação</h4><ul><li><a href="jogos.html">Jogos</a></li></ul></div>
+  <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+</div><div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div></div></footer>
+<script type="module" src="js/firebase-config.js"></script>
+<script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script><script src="js/main.js"></script><script src="js/admin.js"></script>
+<script>
+function extractYoutubeId(url) {
+  if (!url) return null;
+  const m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+  return m ? m[1] : null;
+}
+function renderPage() {
+  if (!DB.ready) return;
+  const items = DB.getGallery();
+  const c = document.getElementById('galleryContainer');
+  if (items.length === 0) { c.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Galeria vazia. Adicione mídia pelo painel administrativo.</p>'; return; }
+  c.innerHTML = items.map(g => {
+    let media;
+    if (g.type === 'video') {
+      const yt = extractYoutubeId(g.url);
+      if (yt) media = `<iframe class="gallery-video" src="https://www.youtube.com/embed/${yt}" allowfullscreen loading="lazy"></iframe>`;
+      else if (g.url) media = `<video class="gallery-video" src="${g.url}" controls></video>`;
+      else media = `<div class="gallery-media" style="display:grid;place-items:center;color:var(--muted);font-size:2rem;">🎥</div>`;
+    } else {
+      media = g.url ? `<img class="gallery-media" src="${g.url}" alt="${escapeHTML(g.title)}">` : `<div class="gallery-media" style="display:grid;place-items:center;color:var(--muted);font-size:2rem;">📷</div>`;
+    }
+    return `<article class="media-card gallery-item">${media}
+      <div class="gallery-info"><h3>${escapeHTML(g.title)}</h3><p>${escapeHTML(g.description||'')}</p>
+      <div class="meta"><span class="tag">${escapeHTML(g.category)}</span><span class="tag status-done">${g.type === 'video' ? '🎥 Vídeo' : '📷 Foto'}</span></div></div>
+    </article>`;
+  }).join('');
+}
+</script></body></html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campeonato Rei Pelé Curitiba • Portal Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <div class="brand-mark"></div>
+        <div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div>
+      </a>
+      <button class="nav-toggle">☰</button>
+      <nav class="nav-links">
+        <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+        <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+        <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+        <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="eyebrow">Portal esportivo oficial</div>
+          <h1>1º Campeonato <span>Rei Pelé</span> Curitiba</h1>
+          <p id="heroSlogan">A Lenda Inspira, O Futebol Move!</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="inscricoes.html">Fazer inscrição</a>
+            <a class="btn btn-secondary" href="jogos.html">Ver jogos</a>
+            <a class="btn btn-secondary" href="classificacao.html">Classificação</a>
+          </div>
+          <div class="hero-badges" id="heroBadges"></div>
+        </div>
+        <div class="hero-side" id="heroSide"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow">Informações rápidas</div>
+        <h2 class="section-title">Dados oficiais do campeonato</h2>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow">Próximos jogos</div>
+        <h2 class="section-title">Agenda das próximas rodadas</h2>
+        <p class="section-subtitle">Jogos cadastrados no painel administrativo aparecem automaticamente aqui.</p>
+        <div class="cards-grid" id="upcomingMatches"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow">Últimos resultados</div>
+        <h2 class="section-title">Placares recentes</h2>
+        <div class="cards-grid" id="recentMatches"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow">Explore o portal</div>
+        <h2 class="section-title">Navegue por todas as áreas</h2>
+        <div class="cards-grid">
+          <a class="card" href="jogos.html"><h3>⚽ Jogos</h3><p>Rodadas, partidas, horários, campos e árbitros.</p></a>
+          <a class="card" href="classificacao.html"><h3>🏆 Classificação</h3><p>Tabela oficial com pontos e saldo.</p></a>
+          <a class="card" href="equipes.html"><h3>🛡️ Equipes</h3><p>Página exclusiva para cada time.</p></a>
+          <a class="card" href="jogadores.html"><h3>👤 Jogadores</h3><p>Perfis individuais e estatísticas.</p></a>
+          <a class="card" href="arbitragem.html"><h3>🟨 Arbitragem</h3><p>Árbitros oficiais.</p></a>
+          <a class="card" href="galeria.html"><h3>📸 Galeria</h3><p>Fotos e vídeos por rodada.</p></a>
+          <a class="card" href="premiacao.html"><h3>🥇 Premiação</h3><p>Prêmios em dinheiro e troféus.</p></a>
+          <a class="card" href="inscricoes.html"><h3>📝 Inscrições</h3><p>Inscreva sua equipe.</p></a>
+          <a class="card" href="localizacao.html"><h3>📍 Local</h3><p>Endereço e mapa interativo.</p></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+        <div><h4>Navegação</h4><ul><li><a href="jogos.html">Jogos</a></li><li><a href="classificacao.html">Classificação</a></li></ul></div>
+        <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+      </div>
+      <div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/firebase-config.js"></script>
+  <script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    function renderPage() {
+      if (!DB.ready) return;
+      const cfg = DB.getConfig();
+
+      document.getElementById('heroSlogan').textContent = cfg.slogan || 'A Lenda Inspira, O Futebol Move!';
+
+      document.getElementById('heroBadges').innerHTML = `
+        <div class="badge">Início: ${DB.formatDate(cfg.startDate)}</div>
+        <div class="badge">Jogos aos domingos</div>
+        <div class="badge">${cfg.totalTeams} equipes</div>
+        <div class="badge">Organização ${escapeHTML(cfg.organization||'')}</div>
+      `;
+
+      document.getElementById('heroSide').innerHTML = `
+        <div class="stat-box"><strong>${DB.formatMoney(cfg.registrationFee)}</strong><span>Taxa de inscrição por equipe.</span></div>
+        <div class="stat-box"><strong>${DB.formatMoney(cfg.refereeFee)}</strong><span>Taxa de arbitragem por equipe/partida.</span></div>
+        <div class="stat-box"><strong>${DB.formatDate(cfg.congressDate)}</strong><span>Congresso arbitral oficial.</span></div>
+      `;
+
+      document.getElementById('quickGrid').innerHTML = `
+        <div class="quick-card"><strong>${DB.formatDate(cfg.startDate)}</strong><h3>Início oficial</h3><p>Data de abertura do campeonato.</p></div>
+        <div class="quick-card"><strong>${cfg.totalTeams}</strong><h3>Equipes</h3><p>Total de times participantes.</p></div>
+        <div class="quick-card"><strong>${escapeHTML(cfg.organization||'')}</strong><h3>Organização</h3><p>Responsáveis oficiais.</p></div>
+        <div class="quick-card"><strong>${DB.formatDate(cfg.congressDate)}</strong><h3>Congresso</h3><p>Alinhamento técnico e regulamento.</p></div>
+      `;
+
+      const all = DB.getMatches();
+      const upcoming = all.filter(m => m.status === 'agendado').slice(0, 3);
+      const recent = all.filter(m => m.status === 'encerrado').reverse().slice(0, 3);
+
+      const up = document.getElementById('upcomingMatches');
+      if (upcoming.length === 0) {
+        up.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;">Nenhum jogo agendado. Adicione pelo painel administrativo (botão dourado).</p>';
+      } else {
+        up.innerHTML = upcoming.map(m => {
+          const h = DB.getTeam(m.homeId), a = DB.getTeam(m.awayId), r = DB.getReferee(m.refereeId);
+          return `<article class="match-card">
+            <div class="match-teams">
+              <div class="match-team">${crestHTML(h)}<strong>${escapeHTML(h?.name || '?')}</strong></div>
+              <div class="match-vs">VS</div>
+              <div class="match-team">${crestHTML(a)}<strong>${escapeHTML(a?.name || '?')}</strong></div>
+            </div>
+            <p class="match-info">📅 <strong>${DB.formatDate(m.date)}</strong> (${DB.weekdayFromDate(m.date)})<br>⏰ ${m.time} • 🏟️ ${escapeHTML(m.field||'')}<br>🟨 ${escapeHTML(r?.name || 'A definir')}</p>
+            <div class="meta"><span class="tag">Rodada ${m.round}</span><span class="tag">Agendado</span></div>
+          </article>`;
+        }).join('');
+      }
+
+      const rec = document.getElementById('recentMatches');
+      if (recent.length === 0) {
+        rec.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;">Nenhum resultado ainda.</p>';
+      } else {
+        rec.innerHTML = recent.map(m => {
+          const h = DB.getTeam(m.homeId), a = DB.getTeam(m.awayId);
+          return `<article class="match-card">
+            <div class="match-teams">
+              <div class="match-team">${crestHTML(h)}<strong>${escapeHTML(h?.name || '?')}</strong></div>
+              <div class="match-score">${m.homeScore} × ${m.awayScore}</div>
+              <div class="match-team">${crestHTML(a)}<strong>${escapeHTML(a?.name || '?')}</strong></div>
+            </div>
+            <p class="match-info">📅 <strong>${DB.formatDate(m.date)}</strong> • ⏰ ${m.time}</p>
+            <div class="meta"><span class="tag status-done">Encerrado</span><span class="tag">Rodada ${m.round}</span></div>
+          </article>`;
+        }).join('');
+      }
+    }
+  </script>
+</body>
+</html>

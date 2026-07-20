@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogos • Campeonato Rei Pelé Curitiba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html"><div class="brand-mark"></div><div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div></a>
+      <button class="nav-toggle">☰</button>
+      <nav class="nav-links">
+        <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+        <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+        <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+        <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Início</a><span>›</span>Jogos</div>
+      <div class="eyebrow">Rodadas e partidas</div>
+      <h1>Jogos do campeonato</h1>
+      <p>Todos os jogos com data, horário, campo e árbitro. Cadastre novos pelo painel — eles aparecem automaticamente no dia agendado.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container" id="matchesContainer"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+        <div><h4>Navegação</h4><ul><li><a href="classificacao.html">Classificação</a></li></ul></div>
+        <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+      </div>
+      <div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/firebase-config.js"></script>
+  <script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    function renderPage() {
+      if (!DB.ready) return;
+      const matches = DB.getMatches();
+      const c = document.getElementById('matchesContainer');
+      if (matches.length === 0) {
+        c.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0;">Nenhum jogo cadastrado. Use o painel administrativo (botão dourado).</p>';
+        return;
+      }
+      const byRound = {};
+      matches.forEach(m => { if (!byRound[m.round]) byRound[m.round] = []; byRound[m.round].push(m); });
+      const rounds = Object.keys(byRound).sort((a,b) => +a - +b);
+      c.innerHTML = rounds.map(r => {
+        const list = byRound[r];
+        return `
+          <div style="margin-bottom:40px;">
+            <div class="eyebrow">${r}ª Rodada • ${DB.formatDate(list[0].date)} (${DB.weekdayFromDate(list[0].date)})</div>
+            <h2 class="section-title" style="margin-bottom:20px;">Rodada ${r}</h2>
+            <div class="cards-grid">
+              ${list.map(m => {
+                const h = DB.getTeam(m.homeId), a = DB.getTeam(m.awayId), ref = DB.getReferee(m.refereeId);
+                const isDone = m.status === 'encerrado' && m.homeScore != null;
+                const middle = isDone ? `<div class="match-score">${m.homeScore} × ${m.awayScore}</div>` : `<div class="match-vs">VS</div>`;
+                const statusTag = isDone ? '<span class="tag status-done">Encerrado</span>' : '<span class="tag">Agendado</span>';
+                return `<article class="match-card">
+                  <div class="match-teams">
+                    <div class="match-team">${crestHTML(h)}<strong>${escapeHTML(h?.name || '?')}</strong></div>
+                    ${middle}
+                    <div class="match-team">${crestHTML(a)}<strong>${escapeHTML(a?.name || '?')}</strong></div>
+                  </div>
+                  <p class="match-info">📅 <strong>${DB.formatDate(m.date)}</strong> (${DB.weekdayFromDate(m.date)})<br>⏰ ${m.time} • 🏟️ ${escapeHTML(m.field||'')}<br>🟨 ${escapeHTML(ref?.name || 'A definir')}</p>
+                  <div class="meta">${statusTag}<span class="tag">Rodada ${m.round}</span></div>
+                </article>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

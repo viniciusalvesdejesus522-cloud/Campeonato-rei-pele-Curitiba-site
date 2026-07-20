@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbitragem • Campeonato Rei Pelé Curitiba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="index.html"><div class="brand-mark"></div><div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div></a>
+  <button class="nav-toggle">☰</button>
+  <nav class="nav-links">
+    <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+    <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+    <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+    <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+</div></header>
+<section class="page-header"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Início</a><span>›</span>Arbitragem</div>
+  <div class="eyebrow">Quadro de árbitros</div><h1>Arbitragem</h1>
+  <p>Foto, nome, jogos apitados, cartões e observações. Cadastre pelo painel administrativo.</p>
+</div></section>
+<section class="section" style="padding-top:20px;"><div class="container"><div class="player-grid" id="refereesContainer"></div></div></section>
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+  <div><h4>Navegação</h4><ul><li><a href="jogos.html">Jogos</a></li></ul></div>
+  <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+</div><div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div></div></footer>
+<script type="module" src="js/firebase-config.js"></script>
+<script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script><script src="js/main.js"></script><script src="js/admin.js"></script>
+<script>
+function renderPage() {
+  if (!DB.ready) return;
+  const refs = DB.getReferees();
+  const c = document.getElementById('refereesContainer');
+  if (refs.length === 0) { c.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Nenhum árbitro cadastrado.</p>'; return; }
+  c.innerHTML = refs.map(r => {
+    const photo = r.photo ? `<img class="person-photo" src="${r.photo}" alt="${escapeHTML(r.name)}">` : `<div class="person-photo person-photo-placeholder">🟨</div>`;
+    return `<article class="person-card">${photo}
+      <h3>${escapeHTML(r.name)}</h3><p>${escapeHTML(r.description || 'Árbitro oficial')}</p>
+      <div class="mini-stats"><div><strong>${r.matches}</strong><span>Jogos</span></div><div><strong>${r.yellow}</strong><span>🟨</span></div><div><strong>${r.red}</strong><span>🟥</span></div></div>
+    </article>`;
+  }).join('');
+}
+</script></body></html>

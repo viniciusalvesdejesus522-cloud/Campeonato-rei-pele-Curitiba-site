@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inscrições • Campeonato Rei Pelé Curitiba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="index.html"><div class="brand-mark"></div><div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div></a>
+  <button class="nav-toggle">☰</button>
+  <nav class="nav-links">
+    <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+    <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+    <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+    <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+</div></header>
+<section class="page-header"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Início</a><span>›</span>Inscrições</div>
+  <div class="eyebrow">Inscreva sua equipe</div><h1>Inscrições abertas</h1>
+  <p>Preencha o formulário ou entre em contato direto por WhatsApp.</p>
+</div></section>
+<section class="section" style="padding-top:20px;"><div class="container"><div class="cards-grid" id="inscInfoCards"></div></div></section>
+<section class="section" style="padding-top:20px;"><div class="container"><div class="split-layout">
+  <div class="info-block">
+    <h3 style="font-family:'Montserrat',sans-serif;margin-bottom:10px;">Formulário</h3>
+    <p style="color:var(--muted);">Preencha seus dados. A organização entrará em contato.</p>
+    <form id="inscForm" class="form-grid">
+      <div class="form-row"><div><label>Nome da equipe *</label><input class="input" id="i-equipe" required></div>
+      <div><label>Responsável *</label><input class="input" id="i-resp" required></div></div>
+      <div class="form-row"><div><label>WhatsApp *</label><input class="input" id="i-tel" type="tel" required></div>
+      <div><label>E-mail</label><input class="input" id="i-email" type="email"></div></div>
+      <div><label>Observações</label><textarea class="textarea" id="i-obs"></textarea></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-primary" type="submit">Enviar</button>
+        <a class="btn btn-secondary" id="waBtn" href="#" target="_blank">💬 WhatsApp direto</a>
+      </div>
+      <div class="result-msg" id="inscResult"></div>
+    </form>
+  </div>
+  <div class="info-block">
+    <h3 style="font-family:'Montserrat',sans-serif;margin-bottom:10px;">Orientações</h3>
+    <ul class="list" id="inscList"></ul>
+  </div>
+</div></div></section>
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+  <div><h4>Navegação</h4><ul><li><a href="premiacao.html">Premiação</a></li></ul></div>
+  <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+</div><div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div></div></footer>
+<script type="module" src="js/firebase-config.js"></script>
+<script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script><script src="js/main.js"></script><script src="js/admin.js"></script>
+<script>
+function renderPage() {
+  if (!DB.ready) return;
+  const c = DB.getConfig();
+  document.getElementById('inscInfoCards').innerHTML = `
+    <article class="card"><h3>💰 Taxa de inscrição</h3><p><strong style="color:var(--gold-2);font-size:1.4rem;">${DB.formatMoney(c.registrationFee)}</strong> por equipe.</p></article>
+    <article class="card"><h3>🟨 Taxa de arbitragem</h3><p><strong style="color:var(--gold-2);font-size:1.4rem;">${DB.formatMoney(c.refereeFee)}</strong> por equipe/partida.</p></article>
+    <article class="card"><h3>📅 Datas oficiais</h3><p><strong style="color:var(--gold-2)">Congresso: ${DB.formatDate(c.congressDate)}</strong><br><strong style="color:var(--gold-2)">Início: ${DB.formatDate(c.startDate)}</strong></p></article>
+  `;
+  document.getElementById('inscList').innerHTML = `
+    <li><strong>Vagas limitadas</strong>${c.totalTeams} equipes participantes.</li>
+    <li><strong>Documentação</strong>Lista de atletas, RG e uniforme.</li>
+    <li><strong>Regulamento</strong>Aceite no congresso arbitral.</li>
+    <li><strong>Congresso</strong>${DB.formatDate(c.congressDate)}.</li>
+    <li><strong>Início</strong>${DB.formatDate(c.startDate)} aos domingos.</li>
+  `;
+  document.getElementById('waBtn').href = `https://wa.me/${c.whatsapp}?text=${encodeURIComponent('Olá, quero inscrever minha equipe no Campeonato Rei Pelé Curitiba')}`;
+}
+</script></body></html>

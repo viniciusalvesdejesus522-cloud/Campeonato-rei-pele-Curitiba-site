@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogadores • Campeonato Rei Pelé Curitiba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="index.html"><div class="brand-mark"></div><div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div></a>
+  <button class="nav-toggle">☰</button>
+  <nav class="nav-links">
+    <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+    <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+    <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+    <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+</div></header>
+<section class="page-header"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Início</a><span>›</span>Jogadores</div>
+  <div class="eyebrow">Atletas do campeonato</div><h1>Perfis dos jogadores</h1>
+  <p>Foto, nome, número, posição, equipe e estatísticas. Cadastre atletas pelo painel administrativo.</p>
+</div></section>
+<section class="section" style="padding-top:20px;"><div class="container">
+  <div class="eyebrow">Artilharia</div><h2 class="section-title">Ranking de gols</h2>
+  <div class="table-wrap scroll-x"><table>
+    <thead><tr><th>#</th><th>Jogador</th><th>Equipe</th><th>Pos</th><th>Gols</th><th>Assist</th><th>🟨</th><th>🟥</th><th>Jogos</th></tr></thead>
+    <tbody id="rankingBody"></tbody></table></div>
+</div></section>
+<section class="section" style="padding-top:20px;"><div class="container">
+  <div class="eyebrow">Elenco</div><h2 class="section-title">Todos os atletas</h2>
+  <div class="player-grid" id="playersContainer"></div>
+</div></section>
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+  <div><h4>Navegação</h4><ul><li><a href="equipes.html">Equipes</a></li></ul></div>
+  <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+</div><div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div></div></footer>
+<script type="module" src="js/firebase-config.js"></script>
+<script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script><script src="js/main.js"></script><script src="js/admin.js"></script>
+<script>
+function renderPage() {
+  if (!DB.ready) return;
+  const players = DB.getPlayers().slice().sort((a,b) => b.goals - a.goals || b.assists - a.assists);
+  const ranking = document.getElementById('rankingBody');
+  const container = document.getElementById('playersContainer');
+  if (players.length === 0) {
+    ranking.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px;">Nenhum jogador cadastrado.</td></tr>';
+    container.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Nenhum jogador.</p>';
+    return;
+  }
+  ranking.innerHTML = players.map((p, i) => {
+    const t = DB.getTeam(p.teamId);
+    return `<tr><td>${i+1}</td><td>${escapeHTML(p.name)}</td><td>${escapeHTML(t?.name||'-')}</td>
+      <td>${escapeHTML(p.position)}</td><td><strong style="color:var(--gold-2)">${p.goals}</strong></td>
+      <td>${p.assists}</td><td>${p.yellow}</td><td>${p.red}</td><td>${p.matches}</td></tr>`;
+  }).join('');
+  container.innerHTML = players.map(p => {
+    const t = DB.getTeam(p.teamId);
+    const photo = p.photo ? `<img class="person-photo" src="${p.photo}" alt="${escapeHTML(p.name)}">` : `<div class="person-photo person-photo-placeholder">👤</div>`;
+    return `<article class="person-card">${photo}
+      <h3>#${p.number||'?'} ${escapeHTML(p.name)}</h3>
+      <p>${escapeHTML(p.position)} • ${escapeHTML(t?.name||'Sem time')}</p>
+      <div class="mini-stats"><div><strong>${p.goals}</strong><span>Gols</span></div><div><strong>${p.assists}</strong><span>Assist</span></div><div><strong>${p.matches}</strong><span>Jogos</span></div></div>
+      <div class="mini-stats" style="margin-top:8px;"><div><strong>${p.yellow}</strong><span>🟨</span></div><div><strong>${p.red}</strong><span>🟥</span></div><div><strong>${p.number||'?'}</strong><span>Camisa</span></div></div>
+    </article>`;
+  }).join('');
+}
+</script></body></html>

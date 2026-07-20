@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contato • Campeonato Rei Pelé Curitiba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="index.html"><div class="brand-mark"></div><div class="brand-text"><strong>Campeonato Rei Pelé Curitiba</strong><span>1ª edição • Portal oficial</span></div></a>
+  <button class="nav-toggle">☰</button>
+  <nav class="nav-links">
+    <a href="index.html">Início</a><a href="jogos.html">Jogos</a><a href="classificacao.html">Classificação</a>
+    <a href="equipes.html">Equipes</a><a href="jogadores.html">Jogadores</a><a href="arbitragem.html">Arbitragem</a>
+    <a href="organizacao.html">Organização</a><a href="galeria.html">Galeria</a><a href="premiacao.html">Premiação</a>
+    <a href="inscricoes.html">Inscrições</a><a href="localizacao.html">Local</a><a href="patrocinadores.html">Patrocinadores</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+</div></header>
+<section class="page-header"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Início</a><span>›</span>Contato</div>
+  <div class="eyebrow">Fale com a organização</div><h1>Contato oficial</h1>
+  <p>Canais oficiais de comunicação com a PK & HF.</p>
+</div></section>
+<section class="section" style="padding-top:20px;"><div class="container"><div class="split-layout">
+  <div class="info-block">
+    <h3 style="font-family:'Montserrat',sans-serif;margin-bottom:16px;">📞 Canais oficiais</h3>
+    <ul class="list" id="contactList"></ul>
+  </div>
+  <div class="info-block">
+    <h3 style="font-family:'Montserrat',sans-serif;margin-bottom:10px;">Formulário</h3>
+    <p style="color:var(--muted);">Envie sua mensagem.</p>
+    <form id="contactForm" class="form-grid">
+      <div class="form-row"><div><label>Nome *</label><input class="input" id="c-nome" required></div>
+      <div><label>E-mail *</label><input class="input" id="c-email" type="email" required></div></div>
+      <div class="form-row"><div><label>Telefone</label><input class="input" id="c-tel" type="tel"></div>
+      <div><label>Assunto</label><select class="select" id="c-assunto"><option>Dúvidas gerais</option><option>Inscrição</option><option>Patrocínio</option><option>Arbitragem</option><option>Imprensa</option></select></div></div>
+      <div><label>Mensagem *</label><textarea class="textarea" id="c-msg" required></textarea></div>
+      <button class="btn btn-primary" type="submit">Enviar</button>
+      <div class="result-msg" id="contactResult"></div>
+    </form>
+  </div>
+</div></div></section>
+<footer class="footer"><div class="container"><div class="footer-grid">
+  <div><strong>Campeonato Rei Pelé Curitiba</strong><p style="margin-top:8px;">A Lenda Inspira, O Futebol Move!</p></div>
+  <div><h4>Navegação</h4><ul><li><a href="inscricoes.html">Inscrições</a></li></ul></div>
+  <div><h4>Contato</h4><ul><li>PK & HF</li></ul></div>
+</div><div class="footer-bottom">© 2026 Campeonato Rei Pelé Curitiba</div></div></footer>
+<script type="module" src="js/firebase-config.js"></script>
+<script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script><script src="js/main.js"></script><script src="js/admin.js"></script>
+<script>
+function renderPage() {
+  if (!DB.ready) return;
+  const c = DB.getConfig();
+  document.getElementById('contactList').innerHTML = `
+    <li><strong>💬 WhatsApp</strong>${escapeHTML(c.whatsapp||'')}<br><a class="btn btn-primary" style="margin-top:10px;" href="https://wa.me/${c.whatsapp}" target="_blank">Chamar no WhatsApp</a></li>
+    <li><strong>🏢 Organização</strong>${escapeHTML(c.organization||'')}</li>
+    <li><strong>📍 Endereço</strong>${escapeHTML(c.address||'')}</li>
+  `;
+}
+</script></body></html>
